@@ -140,10 +140,11 @@
   .net .box:hover { background: color-mix(in srgb, var(--c) 12%, #fff); border-color: var(--c); box-shadow: inset 0 0 0 .5px var(--c); }
   .net .hub:hover { background: color-mix(in srgb, var(--c) 16%, var(--dark)); box-shadow: inset 0 0 0 2px var(--c); }
   .net .once:hover { background: color-mix(in srgb, var(--c) 12%, #fff); }
-  .net .once { grid-column: 1 / 4; grid-row: 3; background: var(--bg); border: 0; grid-template-columns: 76px auto 1fr; margin-top: 24px; }
+  .net .once { grid-column: 1 / 4; grid-row: 3; background: var(--bg); border: 0; grid-template-columns: 76px 1fr; margin-top: 24px; }
   .net .once::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 50px; border-left: 2.5px dashed #9aa5b1; }
   .net .once .ic { background: #fff; }
-  .net .once span:not(.ms) { margin: 0 0 0 10px; font-size: 26px; }
+  .net .once .t b, .net .once .t span { display: inline; margin: 0; }
+  .net .once .t span { font-size: 26px; margin-left: 32px; }
 
   /* 9 · UI divider */
   .s-div { background: var(--bg); }
@@ -266,7 +267,7 @@
       <div class="hub box"><span class="ms">hub</span><b>Research &amp;<br>Design Hub</b><small>One place for Claim Check</small></div>
       <div class="box r" style="grid-column:3; grid-row:1"><div class="ic"><span class="ms">videocam</span></div><div><b>Video calls</b><span>Moderated tests recorded where we already meet</span></div></div>
       <div class="box r" style="grid-column:3; grid-row:2"><div class="ic"><span class="ms">monitoring</span></div><div><b>Analytics</b><span>Funnel numbers shown, not counted twice</span></div></div>
-      <div class="box once"><div class="ic"><span class="ms">move_to_inbox</span></div><b>Trello research repository</b><span>Every past card and evaluation moves in once</span></div>
+      <div class="box once"><div class="ic"><span class="ms">move_to_inbox</span></div><div class="t"><b>Trello research repository</b><span>Every past card and evaluation moves in once</span></div></div>
     </div>
   </section>
 
