@@ -66,7 +66,7 @@
   .chain .dn { height: 34px; display: flex; justify-content: center; color: rgba(255,255,255,.45); font-size: 30px; align-items: center; }
 
   /* 2 · Whole idea */
-  .hero { background: var(--bg); border-radius: 24px; padding: 30px 44px 64px; margin-top: auto; }
+  .hero { background: var(--bg); border-radius: 24px; padding: 26px 44px 56px; margin-top: auto; }
   .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
   .hero-top h2 { font-size: 34px; }
   .hero-top h2 small { font-family: "Open Sans", Arial, sans-serif; font-weight: 400; font-size: 23px; color: var(--muted); }
@@ -84,7 +84,7 @@
   .cells i.hot b { background: var(--orange); }
   .cells i.var b { background: var(--green); }
 
-  .process { display: grid; grid-template-columns: 290px 44px 1fr 28px 1fr 28px 1fr 44px 290px; grid-template-rows: auto auto; margin-top: 40px; margin-bottom: auto; }
+  .process { display: grid; grid-template-columns: 290px 44px 1fr 28px 1fr 28px 1fr 44px 290px; grid-template-rows: auto auto; margin-top: 44px; margin-bottom: auto; }
   .process .arrow { display: flex; align-items: center; justify-content: center; color: #aab2bb; font-size: 44px; font-weight: 700; }
   .pc { border-radius: 20px; padding: 24px 22px 18px; background: #fff; border: 1.5px solid var(--line); border-top: 8px solid var(--c); }
   .pc.extra { background: var(--bg); border: 0; align-self: start; }
@@ -93,9 +93,14 @@
   .pc.extra h3 { font-size: 30px; }
   .pc .promise { font-size: 18px; color: var(--muted); margin: 4px 0 12px; }
   .pc ul { list-style: none; }
-  .pc li { font-size: 20px; font-weight: 700; padding: 10px 0 10px 22px; position: relative; border-top: 1px solid var(--line); line-height: 1.3; }
+  .pc li { font-size: 20px; padding: 9px 10px 9px 30px; margin: 0 -10px; position: relative; border-top: 1px solid var(--line); line-height: 1.3; border-radius: 12px; transition: background-color .2s ease, opacity .2s ease, box-shadow .2s ease, transform .2s ease; cursor: default; }
+  .pc li b { display: block; font-weight: 700; }
+  .pc li span { display: block; font-size: 16px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .pc li:hover { opacity: 1; background: color-mix(in srgb, var(--c) 12%, #fff); border-top-color: transparent; box-shadow: inset 0 0 0 2px var(--c); transform: translateX(4px); }
+  .pc li:hover + li { border-top-color: transparent; }
+  .process:has(li:hover) li:not(:hover) { opacity: .45; }
   .pc.extra li { border-top-color: #d9dee4; }
-  .pc li::before { content: ""; position: absolute; left: 0; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .pc li::before { content: ""; position: absolute; left: 10px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
   .loop { grid-row: 2; grid-column: 3 / 8; margin: 14px 10px 0; height: 30px; border: 2px dashed #9aa5b1; border-top: 0; border-radius: 0 0 18px 18px; position: relative; }
   .loop::before { content: ""; position: absolute; left: -10px; top: -12px; border: 9px solid transparent; border-bottom: 13px solid #9aa5b1; border-top: 0; }
   .loop span { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); background: #fff; padding: 0 18px; font-size: 21px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -170,6 +175,11 @@
   .keys { position: absolute; left: 96px; bottom: 30px; font-size: 18px; color: #9aa3ad; z-index: 5; transition: opacity .3s; }
   .keys kbd { font-family: inherit; font-size: 15px; border: 1px solid #cfd5dc; border-radius: 6px; padding: 1px 8px; margin: 0 3px; color: var(--muted); background: #fff; }
   #bar { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--neon); transition: width .3s ease; z-index: 5; }
+  .idea-h { font-size: 64px; margin-top: 48px; letter-spacing: -.01em; }
+  .idea-lead { font-size: 30px; color: var(--muted); margin-top: 10px; }
+  .pc li { font-size: 22px; padding-top: 11px; padding-bottom: 11px; }
+  .pc li span { font-size: 18px; }
+  .pc li::before { top: 21px; }
 </style>
 </head>
 <body>
@@ -204,40 +214,35 @@
   <!-- 2 · Whole idea -->
   <section class="slide">
     <div class="top"><div class="brand"><img src="img/logo.png" alt="Flightright"><i></i><span>Research &amp; Design Hub</span></div></div>
-    <div class="hero">
-      <div class="hero-top">
-        <h2>Every Claim Check step at a glance <small>– tests, findings and variants, one click to the details</small></h2>
-        <div class="switch"><div class="on">Research</div><div>Insights</div><div>Prototyping</div></div>
-      </div>
-      <div class="map" id="map"></div>
-    </div>
-    <div class="process group">
-      <div class="pc extra box" style="--c:#5f6368; grid-column:1">
+    <h2 class="idea-h">One tool, from first tester to hand-off</h2>
+    <p class="idea-lead">Real Flightright users in, tested variants out – every step backed by evidence.</p>
+    <div class="process">
+      <div class="pc extra" style="--c:#5f6368; grid-column:1">
         <div class="n">Start</div><h3>User Panel</h3>
         <div class="promise">Recruiting &amp; scheduling</div>
-        <ul><li>One tester pool</li><li>Opt-in in the flow</li><li>Reach drop-outs</li><li>Auto scheduling</li></ul>
+        <ul><li><b>One tester pool</b><span>Own customers and crowd testers, consent per person</span></li><li><b>Opt-in in the flow</b><span>After “Case saved” or a rating in “Next steps”</span></li><li><b>Reach drop-outs</b><span>Invite via the existing reminder email</span></li><li><b>Auto scheduling</b><span>Invite, slot booking, reminder, video link</span></li></ul>
       </div>
       <div class="arrow" style="grid-column:2">›</div>
-      <div class="pc box" style="--c:#268822; grid-column:3">
+      <div class="pc" style="--c:#268822; grid-column:3">
         <div class="n">01</div><h3>Research</h3>
         <div class="promise">Real users, realistic cases.</div>
-        <ul><li>Realistic test case</li><li>A variant per step</li><li>Voice + web session</li><li>AI follow-up questions</li><li>Silent observers</li></ul>
+        <ul><li><b>Realistic test case</b><span>Start page plus AI-made booking confirmation and boarding pass</span></li><li><b>A variant per step</b><span>Live everywhere, variant B at Flight Selection – one test link</span></li><li><b>Voice + web session</b><span>Speech, clicks, scrolling and inputs on one timeline</span></li><li><b>AI follow-up questions</b><span>One per step in unmoderated tests – only ones we approved</span></li><li><b>Silent observers</b><span>Team notes get a timestamp and land in the analysis</span></li></ul>
       </div>
-      <div class="pc box" style="--c:#FD6337; grid-column:5">
+      <div class="pc" style="--c:#FD6337; grid-column:5">
         <div class="n">02</div><h3>Insights</h3>
         <div class="promise">Every finding, proof in one click.</div>
-        <ul><li>AI drafts, we decide</li><li>Auto clip per finding</li><li>Step and tester view</li><li>Hotspots per step</li><li>Ask the repository</li></ul>
+        <ul><li><b>AI drafts, we decide</b><span>Findings in repository format, approved by the UX team</span></li><li><b>Auto clip per finding</b><span>Clip and screenshot cut at the moment the problem happened</span></li><li><b>Step and tester view</b><span>All testers at one step – or one tester’s whole journey</span></li><li><b>Hotspots per step</b><span>Where testers hesitate, pick the wrong option or give up</span></li><li><b>Ask the repository</b><span>All past cards and evaluations – answers only with proof</span></li></ul>
       </div>
-      <div class="pc box" style="--c:#1A5F17; grid-column:7">
+      <div class="pc" style="--c:#1A5F17; grid-column:7">
         <div class="n">03</div><h3>Prototyping</h3>
         <div class="promise">Testable variants per step.</div>
-        <ul><li>Multi-step variants</li><li>All screen states</li><li>Version history</li><li>Finding to first draft</li><li>Before / after vs. live</li></ul>
+        <ul><li><b>Multi-step variants</b><span>e.g. Airports and Flight Selection redesigned together</span></li><li><b>All screen states</b><span>Empty, filled, error, loading, no flights, multi-leg, mobile</span></li><li><b>Version history</b><span>Jump back to any variant ever tested, with its results</span></li><li><b>Finding to first draft</b><span>AI proposes a variant straight from the evidence</span></li><li><b>Before / after vs. live</b><span>Next to today’s step – alert when live changes</span></li></ul>
       </div>
       <div class="arrow" style="grid-column:8">›</div>
-      <div class="pc extra box" style="--c:#333333; grid-column:9">
+      <div class="pc extra" style="--c:#333333; grid-column:9">
         <div class="n">Finish</div><h3>Hand-off</h3>
         <div class="promise">Ready to build</div>
-        <ul><li>Spec with evidence</li><li>Case-quality check</li><li>Front-end code</li><li>Experiment set-up</li></ul>
+        <ul><li><b>Spec with evidence</b><span>Numbered changes, each linked to its clip</span></li><li><b>Case-quality check</b><span>Flags changes to data Ops and Legal need</span></li><li><b>Front-end code</b><span>Developers take over the tested variant</span></li><li><b>Experiment set-up</b><span>A/B test from the variant, results flow back</span></li></ul>
       </div>
       <div class="loop"><span>Every new variant can go straight into the next test</span></div>
     </div>
@@ -276,7 +281,8 @@
 <script>
   // Step strip (same as the one-pager)
   const groups = [['Lead', 7, {2: ['hot', '4 of 5 testers stuck']}], ['Case', 8, {5: ['var', 'Variant B in test']}], ['Supplement', 10, {}]];
-  document.getElementById('map').innerHTML = groups.map(([name, n, marks]) =>
+  const mapEl = document.getElementById('map');
+  if (mapEl) mapEl.innerHTML = groups.map(([name, n, marks]) =>
     `<div class="grp" style="--n:${n}"><div class="ph">${name}</div><div class="cells">` +
     [...Array(n).keys()].map(i => marks[i] ? `<i class="${marks[i][0]}"><b>${marks[i][1]}</b></i>` : '<i></i>').join('') +
     '</div></div>').join('');
