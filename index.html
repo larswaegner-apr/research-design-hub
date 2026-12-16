@@ -28,7 +28,6 @@
   /* Hover: lift and outline in the phase colour, others step back */
   .box { transition: transform .2s ease, box-shadow .2s ease, outline-color .2s ease, opacity .2s ease, background-color .2s ease; outline: 3px solid transparent; outline-offset: 0; }
   .box:hover { transform: translateY(-6px); outline-color: var(--c); box-shadow: 0 22px 44px -16px color-mix(in srgb, var(--c) 55%, transparent); }
-  .group:has(.box:hover) .box:not(:hover) { opacity: .5; }
 
   /* Shared top bar */
   .top { display: flex; align-items: center; justify-content: space-between; height: 48px; flex: none; }
@@ -98,7 +97,6 @@
   .pc li span { display: block; font-size: 16px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
   .pc li:hover { opacity: 1; background: color-mix(in srgb, var(--c) 12%, #fff); border-top-color: transparent; box-shadow: inset 0 0 0 2px var(--c); transform: translateX(4px); }
   .pc li:hover + li { border-top-color: transparent; }
-  .process:has(li:hover) li:not(:hover) { opacity: .45; }
   .pc.extra li { border-top-color: #d9dee4; }
   .pc li::before { content: ""; position: absolute; left: 10px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
   .loop { grid-row: 2; grid-column: 3 / 8; margin: 14px 10px 0; height: 30px; border: 2px dashed #9aa5b1; border-top: 0; border-radius: 0 0 18px 18px; position: relative; }
